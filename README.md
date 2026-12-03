@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Nuit de l'Info Engine
 
 A reusable base for the Nuit de l'Info: one core (accounts, roles, content, missions,
@@ -106,3 +107,6 @@ Then walk through the site on a phone, in each language and with the keyboard on
 | `resources/pwa/service-worker.js`, `resources/js/lib/offline` | Offline app |
 | `lang/{fr,en,ar}` | Interface texts (editable in Administration > Translations) |
 | `tests/Feature` | Server tests; `tests/browser` the offline browser check |
+=======
+# PHANTOM.exe
+>>>>>>> bed67d83e095c00743cdf63a204be1569c3232e1
