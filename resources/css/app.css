@@ -1,0 +1,219 @@
+@import 'tailwindcss';
+
+@plugin 'tailwindcss-animate';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+    --font-sans:
+        'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+
+    --radius-lg: var(--radius);
+    --radius-md: calc(var(--radius) - 2px);
+    --radius-sm: calc(var(--radius) - 4px);
+
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+
+    --color-card: var(--card);
+    --color-card-foreground: var(--card-foreground);
+
+    --color-popover: var(--popover);
+    --color-popover-foreground: var(--popover-foreground);
+
+    --color-primary: var(--primary);
+    --color-primary-foreground: var(--primary-foreground);
+
+    --color-secondary: var(--secondary);
+    --color-secondary-foreground: var(--secondary-foreground);
+
+    --color-muted: var(--muted);
+    --color-muted-foreground: var(--muted-foreground);
+
+    --color-accent: var(--accent);
+    --color-accent-foreground: var(--accent-foreground);
+
+    --color-destructive: var(--destructive);
+    --color-destructive-foreground: var(--destructive-foreground);
+
+    --color-border: var(--border);
+    --color-input: var(--input);
+    --color-ring: var(--ring);
+
+    --color-chart-1: var(--chart-1);
+    --color-chart-2: var(--chart-2);
+    --color-chart-3: var(--chart-3);
+    --color-chart-4: var(--chart-4);
+    --color-chart-5: var(--chart-5);
+
+    --color-sidebar: var(--sidebar-background);
+    --color-sidebar-foreground: var(--sidebar-foreground);
+    --color-sidebar-primary: var(--sidebar-primary);
+    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+    --color-sidebar-accent: var(--sidebar-accent);
+    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+    --color-sidebar-border: var(--sidebar-border);
+    --color-sidebar-ring: var(--sidebar-ring);
+
+    --color-success: var(--success);
+    --color-success-foreground: var(--success-foreground);
+}
+
+/*
+  Default theme preset (colours carried over from the original dashboard).
+  Phase 2's theme system overrides these variables at runtime, so an event
+  identity is configuration, not a code change.
+*/
+:root {
+    --background: hsl(0, 0%, 100%);
+    --foreground: hsl(210, 50%, 15%);
+    --card: hsl(0, 0%, 100%);
+    --card-foreground: hsl(210, 50%, 15%);
+    --popover: hsl(0, 0%, 100%);
+    --popover-foreground: hsl(210, 50%, 15%);
+    --primary: hsl(207, 70%, 41%);
+    --primary-foreground: hsl(0, 0%, 100%);
+    --secondary: hsl(116, 53%, 44%);
+    --secondary-foreground: hsl(116, 50%, 8%);
+    --muted: hsl(207, 20%, 96%);
+    --muted-foreground: hsl(207, 15%, 40%);
+    --accent: hsl(207, 60%, 95%);
+    --accent-foreground: hsl(207, 70%, 35%);
+    --destructive: hsl(0, 72%, 41%);
+    --destructive-foreground: hsl(0, 0%, 100%);
+    --success: hsl(116, 58%, 28%);
+    --success-foreground: hsl(0, 0%, 100%);
+    --border: hsl(207, 20%, 90%);
+    --input: hsl(207, 20%, 88%);
+    --ring: hsl(207, 70%, 41%);
+    --chart-1: hsl(207, 70%, 41%);
+    --chart-2: hsl(116, 53%, 44%);
+    --chart-3: hsl(207, 60%, 55%);
+    --chart-4: hsl(116, 45%, 55%);
+    --chart-5: hsl(207, 50%, 65%);
+    --radius: 0.5rem;
+    --sidebar-background: hsl(207, 30%, 98%);
+    --sidebar-foreground: hsl(210, 30%, 30%);
+    --sidebar-primary: hsl(207, 70%, 41%);
+    --sidebar-primary-foreground: hsl(0, 0%, 100%);
+    --sidebar-accent: hsl(207, 60%, 94%);
+    --sidebar-accent-foreground: hsl(207, 70%, 30%);
+    --sidebar-border: hsl(207, 20%, 90%);
+    --sidebar-ring: hsl(207, 70%, 41%);
+}
+
+.dark {
+    --background: hsl(210, 50%, 6%);
+    --foreground: hsl(210, 40%, 98%);
+    --card: hsl(210, 50%, 9%);
+    --card-foreground: hsl(210, 40%, 98%);
+    --popover: hsl(210, 50%, 9%);
+    --popover-foreground: hsl(210, 40%, 98%);
+    --primary: hsl(207, 70%, 55%);
+    --primary-foreground: hsl(210, 50%, 6%);
+    --secondary: hsl(116, 53%, 50%);
+    --secondary-foreground: hsl(116, 50%, 6%);
+    --muted: hsl(210, 30%, 15%);
+    --muted-foreground: hsl(210, 20%, 65%);
+    --accent: hsl(207, 50%, 18%);
+    --accent-foreground: hsl(210, 40%, 98%);
+    --destructive: hsl(0, 75%, 66%);
+    --destructive-foreground: hsl(0, 0%, 9%);
+    --success: hsl(116, 53%, 50%);
+    --success-foreground: hsl(116, 50%, 6%);
+    --border: hsl(210, 30%, 18%);
+    --input: hsl(210, 30%, 18%);
+    --ring: hsl(207, 70%, 55%);
+    --chart-1: hsl(207, 70%, 55%);
+    --chart-2: hsl(116, 53%, 50%);
+    --chart-3: hsl(207, 60%, 65%);
+    --chart-4: hsl(116, 45%, 60%);
+    --chart-5: hsl(207, 50%, 75%);
+    --sidebar-background: hsl(210, 50%, 8%);
+    --sidebar-foreground: hsl(210, 20%, 80%);
+    --sidebar-primary: hsl(207, 70%, 55%);
+    --sidebar-primary-foreground: hsl(210, 50%, 6%);
+    --sidebar-accent: hsl(210, 40%, 15%);
+    --sidebar-accent-foreground: hsl(210, 40%, 96%);
+    --sidebar-border: hsl(210, 30%, 15%);
+    --sidebar-ring: hsl(207, 70%, 55%);
+}
+
+@layer base {
+    * {
+        @apply border-border;
+    }
+
+    body {
+        @apply bg-background text-foreground;
+    }
+}
+
+/* Rich text from content blocks (already sanitized server-side). */
+@layer components {
+    .engine-prose {
+        @apply space-y-4 leading-relaxed;
+
+        & h2 {
+            @apply pt-2 text-xl font-semibold tracking-tight;
+        }
+        & h3 {
+            @apply text-lg font-semibold;
+        }
+        & h4 {
+            @apply font-semibold;
+        }
+        & a {
+            @apply text-primary underline underline-offset-4;
+        }
+        & ul {
+            @apply list-disc space-y-1 ps-6;
+        }
+        & ol {
+            @apply list-decimal space-y-1 ps-6;
+        }
+        & blockquote {
+            @apply border-primary text-muted-foreground border-s-4 ps-4 italic;
+        }
+        & code {
+            @apply bg-muted rounded px-1 py-0.5 font-mono text-sm;
+        }
+        & pre {
+            @apply bg-muted overflow-x-auto rounded-lg p-4 text-sm;
+        }
+        & hr {
+            @apply my-6;
+        }
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* Keyboard users can jump past the navigation; visible only when focused. */
+.skip-link {
+    position: fixed;
+    inset-inline-start: 0.75rem;
+    top: 0.75rem;
+    z-index: 100;
+    padding: 0.5rem 0.875rem;
+    border-radius: var(--radius);
+    background: var(--primary);
+    color: var(--primary-foreground);
+    font-size: 0.875rem;
+    font-weight: 500;
+    transform: translateY(-200%);
+}
+.skip-link:focus-visible {
+    transform: none;
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+}
